@@ -21,11 +21,7 @@ import { cn, linkFocus } from "@/lib/utils";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { TypingAnimation } from "@/components/ui/typing-animation";
-import {
-  Tooltip,
-  TooltipContent,
-  TooltipTrigger,
-} from "@/components/ui/tooltip";
+import TravelingTooltip from "@/components/traveling-tooltip";
 
 const TYPE_MS = 16;
 const COMMIT_DELAY_MS = 180;
@@ -239,29 +235,24 @@ export default function Hero({ track }: { track: LastPlayedTrack | null }) {
                 </motion.a>
               </Button>
             )}
-            <div className="flex items-center">
+            <TravelingTooltip id="social-tip" className="items-center">
               {socialLinks.map((link) => (
-                <Tooltip key={link.platform}>
-                  <TooltipTrigger asChild>
-                    <Link
-                      href={link.url}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      aria-label={link.platform}
-                      className={cn(
-                        linkFocus,
-                        "inline-flex size-8 items-center justify-center rounded-lg text-muted-foreground transition-[color,background-color,scale] duration-150 ease-out hover:bg-muted hover:text-foreground motion-safe:active:scale-[0.96]",
-                      )}
-                    >
-                      <SocialIcon name={link.icon} size={16} />
-                    </Link>
-                  </TooltipTrigger>
-                  <TooltipContent side="top" sideOffset={4}>
-                    {link.platform}
-                  </TooltipContent>
-                </Tooltip>
+                <Link
+                  key={link.platform}
+                  href={link.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={link.platform}
+                  data-tooltip={link.platform}
+                  className={cn(
+                    linkFocus,
+                    "t-tt-trigger inline-flex size-8 items-center justify-center rounded-lg text-muted-foreground transition-[color,background-color,scale] duration-150 ease-out hover:bg-muted hover:text-foreground motion-safe:active:scale-[0.96]",
+                  )}
+                >
+                  <SocialIcon name={link.icon} size={16} />
+                </Link>
               ))}
-            </div>
+            </TravelingTooltip>
           </div>
         </motion.div>
         {track ? <LastPlayed track={track} /> : null}

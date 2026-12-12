@@ -4,13 +4,14 @@ import { useState } from "react";
 import Link from "next/link";
 import UnorderedListIcon from "@/components/ui/unordered-list-icon";
 import XIcon from "@/components/ui/x-icon";
-import { motion, AnimatePresence, useReducedMotion } from "motion/react";
+import { motion, useReducedMotion } from "motion/react";
 import { sections, siteConfig } from "@/data/portfolio";
 import { Button } from "@/components/ui/button";
 import ThemeToggle from "@/components/theme-toggle";
+import TextSwap from "@/components/text-swap";
 import { useActiveSection } from "@/hooks/use-active-section";
 import { enter } from "@/lib/motion";
-import { linkFocus } from "@/lib/utils";
+import { cn, linkFocus } from "@/lib/utils";
 
 const navSections = sections.filter((section) => section.showInNav);
 const repoName = `${siteConfig.name.split(" ")[0].toLowerCase()}/portfolio`;
@@ -24,9 +25,6 @@ export default function Header() {
   const activeId = useActiveSection();
   const active = navSections.find((section) => section.id === activeId);
   const headerEnter = enter(reduceMotion);
-  const iconSwap = reduceMotion
-    ? { duration: 0.15, ease: "easeOut" as const }
-    : { type: "spring" as const, duration: 0.3, bounce: 0 };
 
   return (
     <motion.header
@@ -46,13 +44,15 @@ export default function Header() {
             portfolio
           </Link>
 
-          <p className="hidden min-w-0 items-center gap-1.5 truncate font-mono text-xs text-muted-foreground lg:flex">
+          <p className="hidden min-w-0 items-center gap-1.5 whitespace-nowrap font-mono text-xs text-muted-foreground lg:flex">
             <span>main</span>
             {active && (
               <>
                 <span aria-hidden="true">&gt;</span>
-                <span aria-hidden="true">{active.hash}</span>
-                <span className="text-status-ink">{active.title}</span>
+                <span aria-hidden="true">
+                  <TextSwap text={active.hash} />
+                </span>
+                <TextSwap text={active.title} className="text-status-ink" />
               </>
             )}
           </p>
@@ -88,90 +88,81 @@ export default function Header() {
             aria-label={mobileOpen ? "Close menu" : "Open menu"}
             aria-expanded={mobileOpen}
           >
-            <span className="relative size-4">
-              <AnimatePresence initial={false}>
-                <motion.span
-                  key={mobileOpen ? "close" : "menu"}
-                  className="absolute inset-0 inline-flex items-center justify-center"
-                  initial={
-                    reduceMotion
-                      ? { opacity: 0 }
-                      : { opacity: 0, scale: 0.25, filter: "blur(4px)" }
-                  }
-                  animate={
-                    reduceMotion
-                      ? { opacity: 1 }
-                      : { opacity: 1, scale: 1, filter: "blur(0px)" }
-                  }
-                  exit={
-                    reduceMotion
-                      ? { opacity: 0 }
-                      : { opacity: 0, scale: 0.25, filter: "blur(4px)" }
-                  }
-                  transition={iconSwap}
-                >
-                  {mobileOpen ? (
-                    <XIcon size={16} />
-                  ) : (
-                    <UnorderedListIcon size={16} />
-                  )}
-                </motion.span>
-              </AnimatePresence>
+            <span
+              className="t-icon-swap size-4"
+              data-state={mobileOpen ? "b" : "a"}
+            >
+              <span
+                className={cn(
+                  "t-icon inline-flex items-center justify-center",
+                  mobileOpen && "pointer-events-none",
+                )}
+                data-icon="a"
+                aria-hidden="true"
+              >
+                <UnorderedListIcon size={16} />
+              </span>
+              <span
+                className={cn(
+                  "t-icon inline-flex items-center justify-center",
+                  !mobileOpen && "pointer-events-none",
+                )}
+                data-icon="b"
+                aria-hidden="true"
+              >
+                <XIcon size={16} />
+              </span>
             </span>
           </Button>
         </div>
       </nav>
 
-      <AnimatePresence initial={false}>
-        {mobileOpen && (
-          <motion.div
-            initial={reduceMotion ? { opacity: 0 } : { height: 0, opacity: 0 }}
-            animate={
-              reduceMotion ? { opacity: 1 } : { height: "auto", opacity: 1 }
-            }
-            exit={reduceMotion ? { opacity: 0 } : { height: 0, opacity: 0 }}
-            transition={{
-              duration: reduceMotion ? 0.15 : 0.2,
-              ease: "easeOut",
-            }}
-            className="overflow-hidden border-t border-border bg-background md:hidden"
-          >
-            <p className="px-4 pt-3 font-mono text-xs text-muted-foreground">
-              <span>main</span>
-              {active && (
-                <>
-                  <span aria-hidden="true"> &gt; </span>
-                  <span className="text-status-ink">{active.title}</span>
-                </>
-              )}
-            </p>
-            <ul className="flex flex-col gap-1 px-4 py-3 font-mono">
-              {navSections.map((section) => (
-                <li key={section.id}>
-                  <Link
-                    href={`#${section.id}`}
-                    onClick={() => setMobileOpen(false)}
-                    aria-current={section.id === activeId ? "true" : undefined}
-                    className={`flex items-center gap-3 py-2 text-sm lowercase transition-colors hover:text-foreground ${linkFocus} ${activeCue} ${
-                      section.id === activeId
-                        ? "text-status-ink"
-                        : "text-muted-foreground"
-                    }`}
-                  >
-                    <span
-                      aria-hidden="true"
-                      className="w-16 text-xs text-muted-foreground"
+      <div
+        className="t-acc md:hidden"
+        data-open={mobileOpen ? "true" : "false"}
+      >
+        <div className="t-acc-panel">
+          <div className="t-acc-panel-inner" inert={!mobileOpen}>
+            <div className="border-t border-border bg-background">
+              <p className="px-4 pt-3 font-mono text-xs text-muted-foreground">
+                <span>main</span>
+                {active && (
+                  <>
+                    <span aria-hidden="true"> &gt; </span>
+                    <TextSwap text={active.title} className="text-status-ink" />
+                  </>
+                )}
+              </p>
+              <ul className="flex flex-col gap-1 px-4 py-3 font-mono">
+                {navSections.map((section) => (
+                  <li key={section.id}>
+                    <Link
+                      href={`#${section.id}`}
+                      onClick={() => setMobileOpen(false)}
+                      aria-current={
+                        section.id === activeId ? "true" : undefined
+                      }
+                      className={`flex items-center gap-3 py-2 text-sm lowercase transition-colors hover:text-foreground ${linkFocus} ${activeCue} ${
+                        section.id === activeId
+                          ? "text-status-ink"
+                          : "text-muted-foreground"
+                      }`}
                     >
-                      {section.hash}
-                    </span>
-                    {section.title}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </motion.div>
-        )}
-      </AnimatePresence>
+                      <span
+                        aria-hidden="true"
+                        className="w-16 text-xs text-muted-foreground"
+                      >
+                        {section.hash}
+                      </span>
+                      {section.title}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
     </motion.header>
   );
 }

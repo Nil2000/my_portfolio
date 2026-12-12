@@ -6,6 +6,7 @@ import { motion, useReducedMotion } from "motion/react";
 import { useEffect, useRef } from "react";
 import SectionHeader from "@/components/section-header";
 import { NumberTicker } from "@/components/ui/number-ticker";
+import TravelingTooltip from "@/components/traveling-tooltip";
 import {
   Tooltip,
   TooltipContent,
@@ -244,20 +245,16 @@ export default function GithubContributions({
           </Link>
           <div className="flex items-center gap-2" aria-hidden="true">
             <span>less</span>
-            <div className="flex gap-1">
+            <TravelingTooltip id="contrib-legend-tip" className="gap-1">
               {[0, 1, 2, 3, 4].map((level) => (
-                <Tooltip key={level}>
-                  <TooltipTrigger asChild>
-                    <div
-                      className={`h-3 w-3 rounded-sm ${getContributionColor(level)}`}
-                    />
-                  </TooltipTrigger>
-                  <TooltipContent side="top" sideOffset={4}>
-                    {LEVEL_LABELS[level]}
-                  </TooltipContent>
-                </Tooltip>
+                <div
+                  key={level}
+                  tabIndex={0}
+                  data-tooltip={LEVEL_LABELS[level]}
+                  className={`t-tt-trigger h-3 w-3 rounded-sm ${getContributionColor(level)}`}
+                />
               ))}
-            </div>
+            </TravelingTooltip>
             <span>more</span>
           </div>
         </div>
