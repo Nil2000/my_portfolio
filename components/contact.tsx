@@ -13,7 +13,7 @@ export default function Contact() {
   const intro = enter(reduceMotion);
 
   return (
-    <section id="contact" className="w-full scroll-mt-24 pb-4">
+    <section id="contact" className="w-full pb-4">
       <SectionHeader id="contact" />
 
       <motion.div
@@ -38,7 +38,7 @@ export default function Contact() {
             <Button
               asChild
               variant="outline"
-              className="h-8 pl-3 pr-2.5 font-mono text-xs"
+              className="h-8 ps-3 pe-2.5 font-mono text-xs"
             >
               <motion.a
                 href={contactData.bookingUrl}

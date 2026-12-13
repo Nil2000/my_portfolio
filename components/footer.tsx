@@ -23,9 +23,9 @@ export default function Footer() {
           <p className="font-mono text-xs text-muted-foreground">
             &copy; {new Date().getFullYear()} {siteConfig.name.split(" ")[0].toLowerCase()}
           </p>
-          <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
+          <div className="flex flex-wrap items-center gap-x-8 gap-y-2">
             <VisitorCount />
-            <div className="flex items-center gap-4 border-l border-border pl-4">
+            <div className="flex items-center gap-4">
               <p className="font-mono text-xs text-muted-foreground">
                 HEAD -&gt; main
               </p>

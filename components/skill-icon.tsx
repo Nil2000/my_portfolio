@@ -1,4 +1,3 @@
-import { Braces, Workflow, type LucideIcon } from "lucide-react";
 import type { SimpleIcon } from "simple-icons";
 import {
   siCloudflare,
@@ -60,11 +59,6 @@ const brands: Record<string, SimpleIcon> = {
   Cursor: siCursor,
 };
 
-const generic: Record<string, LucideIcon> = {
-  "REST APIs": Braces,
-  "CI/CD": Workflow,
-};
-
 function brandFill(hex: string) {
   const r = Number.parseInt(hex.slice(0, 2), 16);
   const g = Number.parseInt(hex.slice(2, 4), 16);
@@ -89,8 +83,28 @@ function ZustandMark() {
   );
 }
 
+function RestMark() {
+  return (
+    <svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor">
+      <path d="M9.1 4.6C7.2 5.9 6.2 7.5 6.2 9.4c0 1.2.6 2 1.6 2.4-1 .4-1.6 1.2-1.6 2.4 0 1.9 1 3.5 2.9 4.8v-2.2c-1.1-.8-1.6-1.6-1.6-2.6s.5-1.8 1.6-2.6l.7-.4v-1.6l-.7-.4c-1.1-.8-1.6-1.6-1.6-2.6s.5-1.8 1.6-2.6V4.6zm5.8 0v2.2c1.1.8 1.6 1.6 1.6 2.6s-.5 1.8-1.6 2.6l-.7.4v1.6l.7.4c1.1.8 1.6 1.6 1.6 2.6s-.5 1.8-1.6 2.6v2.2c1.9-1.3 2.9-2.9 2.9-4.8 0-1.2-.6-2-1.6-2.4 1-.4 1.6-1.2 1.6-2.4 0-1.9-1-3.5-2.9-4.8z" />
+    </svg>
+  );
+}
+
+function CicdMark() {
+  return (
+    <svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor">
+      <circle cx="5.5" cy="12" r="3.2" />
+      <circle cx="18.5" cy="12" r="3.2" />
+      <path d="M8.2 10.7h7.6v2.6H8.2z" />
+    </svg>
+  );
+}
+
 export default function SkillIcon({ name }: { name: string }) {
   if (name === "Zustand") return <ZustandMark />;
+  if (name === "REST APIs") return <RestMark />;
+  if (name === "CI/CD") return <CicdMark />;
 
   const brand = brands[name];
   if (brand) {
@@ -104,9 +118,6 @@ export default function SkillIcon({ name }: { name: string }) {
       </svg>
     );
   }
-
-  const Generic = generic[name];
-  if (Generic) return <Generic aria-hidden="true" />;
 
   if (process.env.NODE_ENV === "development") {
     throw new Error(`Missing skill icon: ${name}`);

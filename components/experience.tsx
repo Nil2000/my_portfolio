@@ -13,7 +13,7 @@ export default function Experience() {
   const item = reduceMotion ? listItemReduced : listItem;
 
   return (
-    <section id="experience" className="w-full scroll-mt-24">
+    <section id="experience" className="w-full">
       <SectionHeader id="experience" />
 
       <motion.div
@@ -38,7 +38,7 @@ export default function Experience() {
               <div className="flex flex-wrap items-center gap-2">
                 <h3 className="text-sm font-medium text-foreground">{exp.role}</h3>
                 {exp.current && (
-                  <Badge variant="success" className="h-4 shrink-0 px-1.5 text-[10px]">
+                  <Badge variant="success" className="shrink-0 rounded-md">
                     current
                   </Badge>
                 )}

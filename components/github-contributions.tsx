@@ -123,7 +123,18 @@ export default function GithubContributions({
     if (!el) return;
     // Layout can settle a frame later; scroll only when the row actually overflows.
     const scrollToLatest = () => {
-      if (el.scrollWidth > el.clientWidth) el.scrollLeft = el.scrollWidth;
+      const max = el.scrollWidth - el.clientWidth;
+      if (max <= 0) return;
+      const rtl = getComputedStyle(el).direction === "rtl";
+      // ponytail: Chromium RTL scrollLeft is negative. If the latest week
+      // stays offscreen, the engine uses a non-negative value (Firefox).
+      el.scrollLeft = rtl ? -max : max;
+      const last = el.querySelector(".flex.w-full")?.lastElementChild;
+      if (!rtl || !last) return;
+      const edge = el.getBoundingClientRect();
+      const box = last.getBoundingClientRect();
+      const visible = box.right > edge.left && box.left < edge.right;
+      if (!visible) el.scrollLeft = max;
     };
     scrollToLatest();
     const frame = requestAnimationFrame(scrollToLatest);
@@ -132,7 +143,7 @@ export default function GithubContributions({
 
   if (!data || !hasData) {
     return (
-      <section id="contributions" className="w-full scroll-mt-24">
+      <section id="contributions" className="w-full">
         <SectionHeader id="contributions" />
         <Link
           href="https://github.com/nil2000"
@@ -150,7 +161,7 @@ export default function GithubContributions({
   const { weeks, months } = buildWeeks(data.contributions);
 
   return (
-    <section id="contributions" className="w-full scroll-mt-24">
+    <section id="contributions" className="w-full">
       <SectionHeader id="contributions" />
 
       <motion.div
@@ -190,7 +201,7 @@ export default function GithubContributions({
                 <span
                   key={`${month.label}-${month.index}`}
                   className="absolute top-0 font-mono text-[10px] text-muted-foreground"
-                  style={{ left: `${(month.index / weeks.length) * 100}%` }}
+                  style={{ insetInlineStart: `${(month.index / weeks.length) * 100}%` }}
                 >
                   {month.label}
                 </span>
@@ -233,7 +244,7 @@ export default function GithubContributions({
           </div>
         </div>
 
-        <div className="mt-4 flex items-center justify-between text-xs font-mono text-muted-foreground">
+        <div className="mt-4 flex flex-wrap items-center justify-between gap-x-4 gap-y-2 text-xs font-mono text-muted-foreground">
           <Link
             href="https://github.com/nil2000"
             target="_blank"

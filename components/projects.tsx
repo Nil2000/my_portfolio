@@ -44,7 +44,7 @@ export default function Projects() {
   const item = reduceMotion ? listItemReduced : listItem;
 
   return (
-    <section id="projects" className="w-full scroll-mt-24">
+    <section id="projects" className="w-full">
       <SectionHeader id="projects" />
 
       <motion.div
@@ -60,8 +60,8 @@ export default function Projects() {
             variants={item}
             className="overflow-hidden rounded-md border border-border bg-card"
           >
-            <div className="flex items-center justify-between gap-3 border-b border-border px-4 py-2">
-              <span className="truncate font-mono text-[11px] text-muted-foreground">
+            <div className="flex flex-wrap items-center justify-between gap-3 border-b border-border px-4 py-2">
+              <span className="min-w-0 max-w-full truncate font-mono text-[11px] text-muted-foreground">
                 {project.repoUrl ? repoPath(project.repoUrl) : project.title}
               </span>
               <div className="flex shrink-0 items-center gap-1">

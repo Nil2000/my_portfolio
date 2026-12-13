@@ -1,10 +1,15 @@
 import { forwardRef, useImperativeHandle } from "react";
-import type { AnimatedIconHandle, AnimatedIconProps } from "./types";
+import {
+  DEFAULT_STROKE_WIDTH,
+  iconHoverAllowed,
+  type AnimatedIconHandle,
+  type AnimatedIconProps,
+} from "./types";
 import { motion, useAnimate } from "motion/react";
 
 const GithubIcon = forwardRef<AnimatedIconHandle, AnimatedIconProps>(
   (
-    { size = 24, color = "currentColor", strokeWidth = 2, className = "" },
+    { size = 24, color = "currentColor", strokeWidth = DEFAULT_STROKE_WIDTH, className = "" },
     ref,
   ) => {
     const [scope, animate] = useAnimate();
@@ -31,7 +36,7 @@ const GithubIcon = forwardRef<AnimatedIconHandle, AnimatedIconProps>(
     }));
 
     const handleHoverStart = () => {
-      start();
+      if (iconHoverAllowed()) start();
     };
 
     const handleHoverEnd = () => {
@@ -52,7 +57,7 @@ const GithubIcon = forwardRef<AnimatedIconHandle, AnimatedIconProps>(
         strokeWidth={strokeWidth}
         strokeLinecap="round"
         strokeLinejoin="round"
-        className={`inline-flex cursor-pointer items-center justify-center ${className}`}
+        className={`icon-stroke inline-flex cursor-pointer items-center justify-center ${className}`}
         style={{ overflow: "visible" }}
       >
         <motion.g className="github-icon" style={{ transformOrigin: "center" }}>

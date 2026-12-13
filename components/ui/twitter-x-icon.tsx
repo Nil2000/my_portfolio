@@ -1,10 +1,15 @@
 import { forwardRef, useImperativeHandle, useCallback } from "react";
-import type { AnimatedIconHandle, AnimatedIconProps } from "./types";
+import {
+  DEFAULT_STROKE_WIDTH,
+  iconHoverAllowed,
+  type AnimatedIconHandle,
+  type AnimatedIconProps,
+} from "./types";
 import { motion, useAnimate } from "motion/react";
 
 const TwitterXIcon = forwardRef<AnimatedIconHandle, AnimatedIconProps>(
   (
-    { size = 24, color = "currentColor", strokeWidth = 2, className = "" },
+    { size = 24, color = "currentColor", strokeWidth = DEFAULT_STROKE_WIDTH, className = "" },
     ref,
   ) => {
     const [scope, animate] = useAnimate();
@@ -33,7 +38,9 @@ const TwitterXIcon = forwardRef<AnimatedIconHandle, AnimatedIconProps>(
     return (
       <motion.svg
         ref={scope}
-        onHoverStart={start}
+        onHoverStart={() => {
+          if (iconHoverAllowed()) start();
+        }}
         onHoverEnd={stop}
         xmlns="http://www.w3.org/2000/svg"
         width={size}
@@ -44,7 +51,7 @@ const TwitterXIcon = forwardRef<AnimatedIconHandle, AnimatedIconProps>(
         strokeWidth={strokeWidth}
         strokeLinecap="round"
         strokeLinejoin="round"
-        className={`cursor-pointer ${className}`}
+        className={`icon-stroke cursor-pointer ${className}`}
       >
         <motion.g className="x-icon" style={{ transformOrigin: "center" }}>
           <path stroke="none" d="M0 0h24v24H0z" fill="none" />

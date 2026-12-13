@@ -12,7 +12,7 @@ export default function Skills() {
   const item = reduceMotion ? listItemReduced : listItem;
 
   return (
-    <section id="skills" className="w-full scroll-mt-24">
+    <section id="skills" className="w-full">
       <SectionHeader id="skills" />
 
       <motion.div
@@ -38,7 +38,7 @@ export default function Skills() {
                 <motion.div key={item} variants={chipVariant}>
                   <Badge
                     variant="outline"
-                    className="h-6 rounded-md border-border bg-card px-2 font-mono text-[11px] font-normal text-foreground"
+                    className="rounded-md border-border bg-card font-mono text-xs font-normal text-foreground"
                   >
                     <SkillIcon name={item} />
                     {item.toLowerCase()}

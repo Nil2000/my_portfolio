@@ -1,14 +1,10 @@
 import type { SVGProps } from "react";
 
-/** Standard stroke width for 24×24 outline icons */
-export const DEFAULT_STROKE_WIDTH = 2;
+/** Rendered stroke for regular-weight outline icons. Paired with .icon-stroke so it stays 1.5px at any size. */
+export const DEFAULT_STROKE_WIDTH = 1.5;
 
-/** Scale stroke to match DEFAULT_STROKE_WIDTH on non-24 viewBoxes */
-export function scaledStrokeWidth(
-  strokeWidth: number,
-  viewBoxSize: number,
-): number {
-  return strokeWidth * (viewBoxSize / 24);
+export function iconHoverAllowed() {
+  return window.matchMedia("(hover: hover)").matches;
 }
 
 export type IconEasing =

@@ -1,11 +1,15 @@
 import { forwardRef, useImperativeHandle, useRef } from "react";
-import type { AnimatedIconHandle, AnimatedIconProps } from "./types";
-import { scaledStrokeWidth } from "./types";
+import {
+  DEFAULT_STROKE_WIDTH,
+  iconHoverAllowed,
+  type AnimatedIconHandle,
+  type AnimatedIconProps,
+} from "./types";
 import { motion, useAnimate } from "motion/react";
 
 const GlobeIcon = forwardRef<AnimatedIconHandle, AnimatedIconProps>(
   (
-    { size = 24, color = "currentColor", strokeWidth = 2, className = "" },
+    { size = 24, color = "currentColor", strokeWidth = DEFAULT_STROKE_WIDTH, className = "" },
     ref,
   ) => {
     const [scope, animate] = useAnimate();
@@ -40,7 +44,9 @@ const GlobeIcon = forwardRef<AnimatedIconHandle, AnimatedIconProps>(
       <motion.div
         ref={scope}
         className={`inline-flex cursor-pointer ${className}`}
-        onHoverStart={start}
+        onHoverStart={() => {
+          if (iconHoverAllowed()) start();
+        }}
         onHoverEnd={stop}
       >
         <svg
@@ -50,9 +56,10 @@ const GlobeIcon = forwardRef<AnimatedIconHandle, AnimatedIconProps>(
           viewBox="0 0 48 48"
           fill="none"
           stroke={color}
-          strokeWidth={scaledStrokeWidth(strokeWidth, 48)}
+          strokeWidth={strokeWidth}
           strokeMiterlimit="10"
-          strokeLinecap="square"
+          strokeLinecap="round"
+          className="icon-stroke"
         >
           <motion.g
             className="globe-circle"

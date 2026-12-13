@@ -54,7 +54,7 @@ export default function Hero({ track }: { track: LastPlayedTrack | null }) {
   }, [reduceMotion]);
 
   return (
-    <section id="hero" className="flex scroll-mt-24 flex-col pt-1">
+    <section id="hero" className="flex flex-col pt-1">
       <div className="flex flex-wrap items-end justify-between gap-x-4 gap-y-3">
         <div className="flex flex-col gap-1">
           {reduceMotion ? (
@@ -108,7 +108,7 @@ export default function Hero({ track }: { track: LastPlayedTrack | null }) {
                 animate={badgeEnter.shown}
                 transition={badgeEnter.transition}
               >
-                <Badge variant="success" className="w-fit gap-1.5">
+                <Badge variant="success" className="w-fit gap-1.5 rounded-md">
                   <span className="relative flex size-2">
                     {!reduceMotion && (
                       <motion.span
@@ -220,7 +220,7 @@ export default function Hero({ track }: { track: LastPlayedTrack | null }) {
               <Button
                 asChild
                 variant="outline"
-                className="h-8 pl-3 pr-2.5 font-mono text-xs"
+                className="h-8 ps-3 pe-2.5 font-mono text-xs"
               >
                 <motion.a
                   href={contactData.bookingUrl}
