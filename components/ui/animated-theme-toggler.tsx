@@ -1,6 +1,12 @@
 "use client"
 
-import { useCallback, useEffect, useRef, useState } from "react"
+import {
+  useCallback,
+  useEffect,
+  useImperativeHandle,
+  useRef,
+  useState,
+} from "react"
 import { flushSync } from "react-dom"
 
 import { cn } from "@/lib/utils"
@@ -345,16 +351,13 @@ export const AnimatedThemeToggler = ({
   const { ref: forwardedRef, ...buttonProps } = props as typeof props & {
     ref?: React.Ref<HTMLButtonElement | null>
   }
+  useImperativeHandle(forwardedRef, () => buttonRef.current!)
 
   return (
     <button
       type="button"
       {...buttonProps}
-      ref={(node) => {
-        buttonRef.current = node
-        if (typeof forwardedRef === "function") forwardedRef(node)
-        else if (forwardedRef) forwardedRef.current = node
-      }}
+      ref={buttonRef}
       onClick={toggleTheme}
       className={cn(className)}
     >
