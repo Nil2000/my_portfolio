@@ -26,7 +26,7 @@ function llmsTxt() {
       link(
         `${item.role} at ${item.company}`,
         item.companyUrl,
-        `${item.period}. ${item.description} Technologies: ${item.technologies.join(", ")}.`,
+        `${item.period}. ${item.highlights.join(" ")} Technologies: ${item.technologies.join(", ")}.`,
       ),
     )
     .join("\n");
@@ -65,7 +65,7 @@ ${heroData.role}. ${heroData.status.label}. ${skillsSummary}.
 
 ## Portfolio
 
-${link(siteConfig.name, siteConfig.url, `${siteConfig.description} Single page with activity, experience, projects, skills, and contact.`)}
+${link(siteConfig.name, siteConfig.url, `${siteConfig.description} Single page with projects, experience, GitHub activity, and contact.`)}
 
 ## Experience
 

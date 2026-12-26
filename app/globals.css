@@ -9,11 +9,11 @@
   --color-foreground: var(--foreground);
   --color-status: var(--status);
   --color-status-ink: var(--status-ink);
-  --font-display: var(--font-display);
+  --font-display: var(--font-body);
   --font-body: var(--font-body);
   --font-mono: var(--font-mono);
   --font-sans: var(--font-body);
-  --font-heading: var(--font-display);
+  --font-heading: var(--font-body);
   --color-sidebar-ring: var(--sidebar-ring);
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
@@ -50,73 +50,61 @@
   --radius-2xl: calc(var(--radius) * 1.8);
   --radius-3xl: calc(var(--radius) * 2.2);
   --radius-4xl: calc(var(--radius) * 2.6);
-  --animate-blink-cursor: blink-cursor 1.2s step-end infinite;
-  @keyframes blink-cursor {
-    0%,
-    49% {
-      opacity: 1;
-    }
-    50%,
-    100% {
-      opacity: 0;
-    }
-  }
 }
 
 html {
-  scroll-behavior: smooth !important;
-  /* 6rem clears the fixed header. The CSS pipeline drops scroll-padding-block-start. */
-  scroll-padding-top: 6rem;
+  /* 5rem clears the fixed header. The CSS pipeline drops scroll-padding-block-start. */
+  scroll-padding-top: 5rem;
 }
 
-@media (prefers-reduced-motion: reduce) {
+@media (prefers-reduced-motion: no-preference) {
   html {
-    scroll-behavior: auto;
+    scroll-behavior: smooth;
   }
 }
 
 ::selection {
   background-color: var(--status);
-  color: #14171c;
+  color: #18181b;
 }
 
 :root {
-  /* porcelain page, graphite ink, saturated git lanes */
-  --background: #f2f3ef;
-  --foreground: #14171c;
+  /* white page, near-black ink, one orange accent */
+  --background: #ffffff;
+  --foreground: #18181b;
   --card: #ffffff;
-  --card-foreground: #14171c;
+  --card-foreground: #18181b;
   --popover: #ffffff;
-  --popover-foreground: #14171c;
-  --primary: #14171c;
-  --primary-foreground: #f2f3ef;
-  --secondary: #e4e6e1;
-  --secondary-foreground: #14171c;
-  --muted: #e4e6e1;
-  --muted-foreground: #5b6470;
-  --accent: #e4e6e1;
-  --accent-foreground: #14171c;
+  --popover-foreground: #18181b;
+  --primary: #18181b;
+  --primary-foreground: #ffffff;
+  --secondary: #f4f4f5;
+  --secondary-foreground: #18181b;
+  --muted: #f4f4f5;
+  --muted-foreground: #63636b;
+  --accent: #f4f4f5;
+  --accent-foreground: #18181b;
   --destructive: oklch(0.63 0.19 23.03);
   --destructive-foreground: oklch(1 0 0);
-  --border: #d5d7d1;
-  --input: #d5d7d1;
-  --ring: #0e6a58;
-  --status: #1f9e89;
-  /* darker same hue so small text clears 4.5:1 on porcelain */
-  --status-ink: #0e6a58;
+  --border: #e4e4e7;
+  --input: #e4e4e7;
+  --ring: #b8420a;
+  --status: #f26a1b;
+  /* darker same hue so small text clears 4.5:1 on white */
+  --status-ink: #b8420a;
   --chart-1: oklch(0.81 0.17 75.35);
   --chart-2: oklch(0.55 0.22 264.53);
   --chart-3: oklch(0.72 0 0);
   --chart-4: oklch(0.92 0 0);
   --chart-5: oklch(0.56 0 0);
-  --sidebar: #f2f3ef;
-  --sidebar-foreground: #14171c;
-  --sidebar-primary: #14171c;
-  --sidebar-primary-foreground: #f2f3ef;
-  --sidebar-accent: #e4e6e1;
-  --sidebar-accent-foreground: #14171c;
-  --sidebar-border: #d5d7d1;
-  --sidebar-ring: #0e6a58;
+  --sidebar: #ffffff;
+  --sidebar-foreground: #18181b;
+  --sidebar-primary: #18181b;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #f4f4f5;
+  --sidebar-accent-foreground: #18181b;
+  --sidebar-border: #e4e4e7;
+  --sidebar-ring: #b8420a;
   --radius: 0.5rem;
   --shadow-x: 0px;
   --shadow-y: 1px;
@@ -180,41 +168,41 @@ html {
 }
 
 .dark {
-  /* graphite page; lanes lifted so text and strokes clear contrast */
-  --background: #14171c;
-  --foreground: #f2f3ef;
-  --card: #1c2026;
-  --card-foreground: #f2f3ef;
-  --popover: #1c2026;
-  --popover-foreground: #f2f3ef;
-  --primary: #f2f3ef;
-  --primary-foreground: #14171c;
-  --secondary: #23272e;
-  --secondary-foreground: #f2f3ef;
-  --muted: #23272e;
-  --muted-foreground: #a3abb6;
-  --accent: #23272e;
-  --accent-foreground: #f2f3ef;
+  /* near-black page; accent lifted so small text clears contrast */
+  --background: #101012;
+  --foreground: #f4f4f5;
+  --card: #19191c;
+  --card-foreground: #f4f4f5;
+  --popover: #19191c;
+  --popover-foreground: #f4f4f5;
+  --primary: #f4f4f5;
+  --primary-foreground: #101012;
+  --secondary: #232327;
+  --secondary-foreground: #f4f4f5;
+  --muted: #232327;
+  --muted-foreground: #a1a1aa;
+  --accent: #232327;
+  --accent-foreground: #f4f4f5;
   --destructive: oklch(0.69 0.2 23.91);
   --destructive-foreground: oklch(0 0 0);
-  --border: #31363f;
-  --input: #3a404a;
-  --ring: #3dcdb8;
-  --status: #3dcdb8;
-  --status-ink: #3dcdb8;
+  --border: #2c2c31;
+  --input: #3a3a41;
+  --ring: #ff8f52;
+  --status: #f97b34;
+  --status-ink: #ff8f52;
   --chart-1: oklch(0.81 0.17 75.35);
   --chart-2: oklch(0.58 0.21 260.84);
   --chart-3: oklch(0.56 0 0);
   --chart-4: oklch(0.44 0 0);
   --chart-5: oklch(0.92 0 0);
-  --sidebar: #1c2026;
-  --sidebar-foreground: #f2f3ef;
-  --sidebar-primary: #f2f3ef;
-  --sidebar-primary-foreground: #14171c;
-  --sidebar-accent: #23272e;
-  --sidebar-accent-foreground: #f2f3ef;
-  --sidebar-border: #31363f;
-  --sidebar-ring: #3dcdb8;
+  --sidebar: #19191c;
+  --sidebar-foreground: #f4f4f5;
+  --sidebar-primary: #f4f4f5;
+  --sidebar-primary-foreground: #101012;
+  --sidebar-accent: #232327;
+  --sidebar-accent-foreground: #f4f4f5;
+  --sidebar-border: #2c2c31;
+  --sidebar-ring: #ff8f52;
   --radius: 0.5rem;
   --shadow-x: 0px;
   --shadow-y: 1px;
@@ -240,7 +228,7 @@ html {
     0px 1px 2px 0px hsl(240 30% 5% / 0.18),
     0px 8px 10px -1px hsl(240 30% 5% / 0.18);
   --shadow-2xl: 0px 1px 2px 0px hsl(240 30% 5% / 0.45);
-  /* porcelain primary: same top light, darker rim so it holds on graphite */
+  /* light primary: same top light, darker rim so it holds on near-black */
   --btn-primary-bg: linear-gradient(
     to bottom,
     color-mix(in oklab, var(--primary), white 70%),
@@ -286,10 +274,6 @@ html {
 }
 
 @layer utilities {
-  .display-stretch {
-    font-stretch: 118%;
-  }
-
   /* Stroke stays 1.5px when the icon is drawn smaller than its viewBox. */
   .icon-stroke :is(path, circle, line, polyline, polygon, ellipse) {
     vector-effect: non-scaling-stroke;

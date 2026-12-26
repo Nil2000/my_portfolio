@@ -1,74 +1,55 @@
-"use client";
-
-import Link from "next/link";
-import { motion, useReducedMotion } from "motion/react";
-import { experiences } from "@/data/portfolio";
-import { Badge } from "@/components/ui/badge";
 import SectionHeader from "@/components/section-header";
-import { listItem, listItemReduced, listStagger } from "@/lib/motion";
-import { linkFocus } from "@/lib/utils";
+import TextLink from "@/components/text-link";
+import {
+  Accordion,
+  AccordionContent,
+  AccordionItem,
+  AccordionTrigger,
+} from "@/components/ui/accordion";
+import { experiences } from "@/data/portfolio";
 
 export default function Experience() {
-  const reduceMotion = useReducedMotion();
-  const item = reduceMotion ? listItemReduced : listItem;
-
   return (
-    <section id="experience" className="w-full">
-      <SectionHeader id="experience" />
-
-      <motion.div
-        variants={listStagger}
-        initial="hidden"
-        whileInView="visible"
-        viewport={{ once: true, margin: "-50px" }}
-        className="flex flex-col"
+    <section id="experience">
+      <SectionHeader title="Experience" />
+      <Accordion
+        type="multiple"
+        defaultValue={[experiences[0].id]}
+        className="-mt-4 -mb-4"
       >
-        {experiences.map((exp, idx) => (
-          <motion.article
-            key={exp.id}
-            variants={item}
-            className={`flex flex-col gap-2 py-6 sm:grid sm:grid-cols-[11rem_minmax(0,1fr)] sm:gap-8 ${
-              idx !== 0 ? "border-t border-border" : ""
-            }`}
-          >
-            <p className="font-mono text-xs text-muted-foreground tabular-nums">
-              {exp.period}
-            </p>
-            <div className="flex min-w-0 flex-col gap-2">
-              <div className="flex flex-wrap items-center gap-2">
-                <h3 className="text-sm font-medium text-foreground">{exp.role}</h3>
-                {exp.current && (
-                  <Badge variant="success" className="shrink-0 rounded-md">
-                    current
-                  </Badge>
-                )}
-              </div>
-              <Link
-                href={exp.companyUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className={`w-fit font-mono text-xs text-muted-foreground underline-offset-4 transition-colors hover:text-foreground hover:underline ${linkFocus}`}
-              >
-                @{exp.company}
-              </Link>
-              <p className="max-w-prose text-sm leading-relaxed text-muted-foreground">
-                {exp.description}
-              </p>
-              <div className="mt-1 flex flex-wrap gap-1.5">
-                {exp.technologies.map((tech) => (
-                  <Badge
-                    key={tech}
-                    variant="outline"
-                    className="rounded-md border-border bg-transparent font-mono text-xs font-normal text-muted-foreground"
-                  >
-                    {tech}
-                  </Badge>
+        {experiences.map((job) => (
+          <AccordionItem key={job.id} value={job.id}>
+            <AccordionTrigger className="group -mx-[9px] items-center gap-3 px-2 py-4 text-start hover:no-underline">
+              <span className="flex min-w-0 flex-1 flex-col gap-x-4 gap-y-1 sm:flex-row sm:items-baseline sm:justify-between">
+                <span className="text-base">
+                  <span className="font-semibold transition-colors group-hover:text-status-ink">
+                    {job.company}
+                  </span>
+                  <span className="block font-normal text-muted-foreground">
+                    {job.role}
+                  </span>
+                </span>
+                <span className="shrink-0 font-mono text-xs font-normal text-muted-foreground">
+                  {job.period}
+                </span>
+              </span>
+            </AccordionTrigger>
+            <AccordionContent className="flex h-auto flex-col gap-4 pb-6 text-[0.9375rem] leading-relaxed text-muted-foreground [&_p]:mb-0!">
+              <ul className="flex list-disc flex-col gap-2 ps-5 marker:text-muted-foreground">
+                {job.highlights.map((highlight) => (
+                  <li key={highlight} className="text-pretty">
+                    {highlight}
+                  </li>
                 ))}
-              </div>
-            </div>
-          </motion.article>
+              </ul>
+              <p className="text-[0.8125rem]">{job.technologies.join(", ")}</p>
+              <TextLink href={job.companyUrl} className="w-fit text-sm">
+                Visit {job.company}
+              </TextLink>
+            </AccordionContent>
+          </AccordionItem>
         ))}
-      </motion.div>
+      </Accordion>
     </section>
   );
 }

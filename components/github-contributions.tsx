@@ -5,7 +5,6 @@ import GithubIcon from "@/components/ui/github-icon";
 import { motion, useReducedMotion } from "motion/react";
 import { useEffect, useRef } from "react";
 import SectionHeader from "@/components/section-header";
-import { NumberTicker } from "@/components/ui/number-ticker";
 import TravelingTooltip from "@/components/traveling-tooltip";
 import {
   Tooltip,
@@ -144,12 +143,12 @@ export default function GithubContributions({
   if (!data || !hasData) {
     return (
       <section id="contributions" className="w-full">
-        <SectionHeader id="contributions" />
+        <SectionHeader title="GitHub activity" />
         <Link
           href="https://github.com/nil2000"
           target="_blank"
           rel="noopener noreferrer"
-          className={`inline-flex items-center gap-2 font-mono text-xs text-muted-foreground transition-colors hover:text-foreground ${linkFocus}`}
+          className={`inline-flex items-center gap-2 text-xs text-muted-foreground transition-colors hover:text-foreground ${linkFocus}`}
         >
           <GithubIcon size={16} />
           github.com/nil2000
@@ -162,25 +161,17 @@ export default function GithubContributions({
 
   return (
     <section id="contributions" className="w-full">
-      <SectionHeader id="contributions" />
+      <SectionHeader title="GitHub activity" />
 
       <motion.div
         initial={countEnter.hidden}
         whileInView={countEnter.shown}
         viewport={{ once: true }}
         transition={countEnter.transition}
-        className="mb-5 -mt-4"
+        className="mb-5 -mt-2"
       >
-        <p className="font-mono text-xs text-muted-foreground tabular-nums">
-          {reduceMotion ? (
-            data.total.lastYear.toLocaleString()
-          ) : (
-            <NumberTicker
-              value={data.total.lastYear}
-              className="font-mono text-xs text-muted-foreground tabular-nums"
-            />
-          )}{" "}
-          contributions in the last year
+        <p className="text-sm text-muted-foreground tabular-nums">
+          {data.total.lastYear.toLocaleString("en-US")} contributions in the last year
         </p>
       </motion.div>
 
@@ -189,7 +180,7 @@ export default function GithubContributions({
         whileInView={gridEnter.shown}
         viewport={{ once: true }}
         transition={gridEnter.transition}
-        className="w-full pb-4"
+        className="w-full"
       >
         <div
           ref={scrollerRef}
@@ -200,7 +191,7 @@ export default function GithubContributions({
               {months.map((month) => (
                 <span
                   key={`${month.label}-${month.index}`}
-                  className="absolute top-0 font-mono text-[10px] text-muted-foreground"
+                  className="absolute top-0 text-[11px] text-muted-foreground"
                   style={{ insetInlineStart: `${(month.index / weeks.length) * 100}%` }}
                 >
                   {month.label}
@@ -219,7 +210,7 @@ export default function GithubContributions({
                       return (
                         <div
                           key={`empty-${dayIndex}`}
-                          className="aspect-square w-full rounded-sm bg-transparent"
+                          className="aspect-square w-full rounded-[2px] bg-transparent"
                         />
                       );
                     }
@@ -227,7 +218,7 @@ export default function GithubContributions({
                       <Tooltip key={day.date}>
                         <TooltipTrigger asChild>
                           <div
-                            className={`aspect-square w-full cursor-default rounded-sm transition-colors hover:ring-1 hover:ring-status-ink ${getContributionColor(
+                            className={`aspect-square w-full cursor-default rounded-[2px] transition-colors hover:ring-1 hover:ring-status-ink ${getContributionColor(
                               day.level,
                             )}`}
                           />
@@ -244,7 +235,7 @@ export default function GithubContributions({
           </div>
         </div>
 
-        <div className="mt-4 flex flex-wrap items-center justify-between gap-x-4 gap-y-2 text-xs font-mono text-muted-foreground">
+        <div className="mt-4 flex flex-wrap items-center justify-between gap-x-4 gap-y-2 text-xs text-muted-foreground">
           <Link
             href="https://github.com/nil2000"
             target="_blank"
@@ -262,7 +253,7 @@ export default function GithubContributions({
                   key={level}
                   tabIndex={0}
                   data-tooltip={LEVEL_LABELS[level]}
-                  className={`t-tt-trigger h-3 w-3 rounded-sm ${getContributionColor(level)}`}
+                  className={`t-tt-trigger h-3 w-3 rounded-[2px] ${getContributionColor(level)}`}
                 />
               ))}
             </TravelingTooltip>

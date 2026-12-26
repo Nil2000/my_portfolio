@@ -7,12 +7,12 @@ export const alt = siteConfig.title;
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
-const BG = "#14171c";
-const SURFACE = "#1c2026";
-const INK = "#f2f3ef";
-const MUTED = "#a3abb6";
-const ACCENT = "#3dcdb8";
-const BORDER = "#31363f";
+const BG = "#101012";
+const SURFACE = "#19191c";
+const INK = "#f4f4f5";
+const MUTED = "#a1a1aa";
+const ACCENT = "#ff8f52";
+const BORDER = "#2c2c31";
 
 export default async function Image() {
   const profilePath = join(
@@ -48,22 +48,6 @@ export default async function Image() {
             maxWidth: 720,
           }}
         >
-          <div
-            style={{
-              display: "flex",
-              alignItems: "center",
-              gap: 10,
-              fontSize: 18,
-              color: ACCENT,
-              fontWeight: 700,
-            }}
-          >
-            <span>commit {heroData.hash}</span>
-            <span style={{ color: MUTED, fontWeight: 400 }}>
-              HEAD -&gt; main
-            </span>
-          </div>
-
           {/* Name */}
           <div
             style={{
@@ -86,6 +70,7 @@ export default async function Image() {
           <div
             style={{
               marginTop: 8,
+              alignSelf: "flex-start",
               display: "flex",
               alignItems: "center",
               border: `1px solid ${BORDER}`,

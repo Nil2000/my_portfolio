@@ -19,7 +19,7 @@ export default function ThemeToggle() {
     return (
       <button
         type="button"
-        className={buttonVariants({ variant: "outline", size: "icon-lg" })}
+        className={buttonVariants({ variant: "ghost", size: "icon" })}
         aria-label="Toggle theme"
         disabled
       />
@@ -31,7 +31,7 @@ export default function ThemeToggle() {
       theme={isDark ? "dark" : "light"}
       onThemeChange={setTheme}
       aria-label={label}
-      className={buttonVariants({ variant: "outline", size: "icon-lg" })}
+      className={buttonVariants({ variant: "ghost", size: "icon" })}
     />
   );
 }

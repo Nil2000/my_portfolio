@@ -44,7 +44,7 @@ export default function VisitorCount() {
 
   return (
     <p
-      className="inline-flex items-center gap-2 font-mono text-xs text-muted-foreground"
+      className="inline-flex items-center gap-2 text-xs text-muted-foreground"
       aria-live="polite"
       aria-atomic="true"
       aria-label={
@@ -64,16 +64,16 @@ export default function VisitorCount() {
             <span className="tabular-nums text-foreground">
               {count.toLocaleString()}
             </span>
-            <span>unique</span>
+            <span>visitors</span>
           </>
         ) : (
           <>
             <NumberTicker
               value={count}
               startValue={Math.max(0, count - 24)}
-              className="font-mono text-xs text-foreground tabular-nums tracking-normal dark:text-foreground"
+              className="text-xs text-foreground tabular-nums tracking-normal dark:text-foreground"
             />
-            <span>unique</span>
+            <span>visitors</span>
           </>
         )}
       </span>

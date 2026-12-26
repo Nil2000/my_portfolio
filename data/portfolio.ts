@@ -1,28 +1,19 @@
 // ─── Types ───────────────────────────────────────────
 
-export interface NavLink {
-  label: string;
-  href: string;
-}
-
 export interface SocialLink {
   platform: string;
   url: string;
-  icon: "Github" | "Linkedin" | "X" | "Mail" | "Globe";
-}
-
-export interface HeroStatus {
-  available: boolean;
-  label: string;
+  icon: "Github" | "Linkedin" | "X";
 }
 
 export interface HeroData {
   name: string;
   role: string;
   description: string;
-  hash: string;
-  ref: string;
-  status: HeroStatus;
+  status: {
+    available: boolean;
+    label: string;
+  };
 }
 
 export interface Experience {
@@ -31,19 +22,22 @@ export interface Experience {
   company: string;
   companyUrl: string;
   period: string;
-  description: string;
+  highlights: string[];
   technologies: string[];
-  current?: boolean;
 }
 
 export interface Project {
   id: string;
   title: string;
+  /** One or two lines for the homepage. */
+  summary: string;
   description: string;
   technologies: string[];
   liveUrl?: string;
   repoUrl?: string;
-  image?: string;
+  image: string;
+  /** Path to a short recording. Shown in place of the image when set. */
+  video?: string;
   featured: boolean;
 }
 
@@ -75,53 +69,7 @@ export interface SiteConfig {
   profileImage: string;
 }
 
-export interface Section {
-  id: string;
-  hash: string;
-  title: string;
-  navLabel: string;
-  showInNav: boolean;
-}
-
 // ─── Data ────────────────────────────────────────────
-
-export const sections: Section[] = [
-  {
-    id: "contributions",
-    hash: "a91e0c4",
-    title: "activity",
-    navLabel: "Activity",
-    showInNav: true,
-  },
-  {
-    id: "experience",
-    hash: "c3d18b2",
-    title: "experience",
-    navLabel: "Experience",
-    showInNav: true,
-  },
-  {
-    id: "projects",
-    hash: "e5b7a90",
-    title: "projects",
-    navLabel: "Projects",
-    showInNav: true,
-  },
-  {
-    id: "skills",
-    hash: "f0d2e61",
-    title: "tags",
-    navLabel: "Tags",
-    showInNav: true,
-  },
-  {
-    id: "contact",
-    hash: "0b8c7d3",
-    title: "contact",
-    navLabel: "Contact",
-    showInNav: true,
-  },
-];
 
 export const siteConfig: SiteConfig = {
   name: "Nilabhra Adhikari",
@@ -131,14 +79,6 @@ export const siteConfig: SiteConfig = {
   url: "https://nilabhra.info",
   profileImage: "/my-pfp.jpg",
 };
-
-export const navLinks: NavLink[] = [
-  { label: "Activity", href: "#contributions" },
-  { label: "Experience", href: "#experience" },
-  { label: "Projects", href: "#projects" },
-  { label: "Tags", href: "#skills" },
-  { label: "Contact", href: "#contact" },
-];
 
 export const socialLinks: SocialLink[] = [
   { platform: "GitHub", url: "https://github.com/nil2000", icon: "Github" },
@@ -158,8 +98,6 @@ export const heroData: HeroData = {
   name: "Nilabhra Adhikari",
   role: "Full-stack engineer",
   description: "I ship the queue, the worker, and the UI on top of them.",
-  hash: "7f3a2c1",
-  ref: "available-for-work",
   status: {
     available: true,
     label: "Available for work",
@@ -173,8 +111,11 @@ export const experiences: Experience[] = [
     company: "Accenture",
     companyUrl: "https://www.accenture.com",
     period: "Jul 2023 — Present",
-    description:
-      "Building a translation application with React and Context API, integrated with a Flask backend for smooth data handling. Developed responsive web apps with .NET MVC and Azure Blob Storage for secure file operations. Integrated a web application with Salesforce for seamless data exchange, collaborating with the Salesforce team and private design libraries for a polished UI.",
+    highlights: [
+      "Building a translation app with React and Context API on a Flask backend.",
+      "Developed responsive web apps with .NET MVC, with secure file operations on Azure Blob Storage.",
+      "Integrated a web app with Salesforce for data exchange, working with the Salesforce team and private design libraries.",
+    ],
     technologies: [
       "React",
       "Context API",
@@ -183,7 +124,6 @@ export const experiences: Experience[] = [
       "Azure Blob Storage",
       "Salesforce",
     ],
-    current: true,
   },
   {
     id: "exp-2",
@@ -191,8 +131,11 @@ export const experiences: Experience[] = [
     company: "Coral",
     companyUrl: "https://www.linkedin.com/company/hydracoral",
     period: "Jan 2023 — Apr 2023",
-    description:
-      "Built a mobile application from scratch with Flutter, integrating public APIs for core functionality. Shipped one-to-one encrypted chat, a scratch-card rewards system, and video/audio calling. Integrated Razorpay for payments and pair-programmed with the team to debug issues and ship a production-ready app.",
+    highlights: [
+      "Built a mobile app from scratch with Flutter, integrating public APIs for core functionality.",
+      "Shipped one-to-one encrypted chat, video and audio calling, and a scratch-card rewards system.",
+      "Integrated Razorpay payments and pair-programmed with the team to debug and ship a production-ready app.",
+    ],
     technologies: ["Flutter", "REST APIs", "Razorpay", "WebRTC"],
   },
 ];
@@ -201,6 +144,8 @@ export const projects: Project[] = [
   {
     id: "proj-1",
     title: "Testiflow",
+    summary:
+      "Collect text and video testimonials through a public link, review them in a dashboard, and embed the best ones as a Wall of Love.",
     description:
       "A testimonials collection and showcase platform. Create spaces, collect text and video testimonials via public links, manage them in an admin dashboard, and publish an embeddable Wall of Love — with async spam, sentiment, and transcription analysis via a Redis-backed worker.",
     technologies: [
@@ -220,6 +165,8 @@ export const projects: Project[] = [
   {
     id: "proj-2",
     title: "Cursor 2D Animation",
+    summary:
+      "Describe an animation in chat and get a rendered video back. A Bun worker runs Manim in Docker.",
     description:
       "A full-stack app for creating and rendering 2D animation videos from chat-driven prompts. The Next.js app enqueues render jobs to Redis; a Bun worker runs Manim in Docker and uploads output to S3-compatible storage.",
     technologies: [
@@ -233,12 +180,14 @@ export const projects: Project[] = [
       "Manim",
     ],
     repoUrl: "https://github.com/Nil2000/Cursor-2d-animation",
-    featured: true,
+    featured: false,
     image: "/cursor-2d-animation.png",
   },
   {
     id: "proj-3",
     title: "Spotofy",
+    summary:
+      "Shared Spotify sessions where guests request songs and upvote what plays next, in real time.",
     description:
       "Listen to music together. Hosts create shared Spotify listening sessions — guests join, request songs, upvote tracks, and see the queue update in real time over WebSockets.",
     technologies: [
@@ -252,7 +201,7 @@ export const projects: Project[] = [
       "Bun",
     ],
     repoUrl: "https://github.com/Nil2000/spotofy",
-    featured: true,
+    featured: false,
     image: "/spotofy.png",
   },
 ];
