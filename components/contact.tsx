@@ -1,60 +1,30 @@
-"use client";
-
-import { motion, useReducedMotion } from "motion/react";
-import { contactData, isExternalUrl } from "@/data/portfolio";
-import ExternalMark from "@/components/external-mark";
 import SectionHeader from "@/components/section-header";
 import { Button } from "@/components/ui/button";
-import { enter } from "@/lib/motion";
-import { linkFocus } from "@/lib/utils";
+import { contactData, isExternalUrl } from "@/data/portfolio";
 
 export default function Contact() {
-  const reduceMotion = useReducedMotion();
-  const intro = enter(reduceMotion);
-
   return (
-    <section id="contact" className="w-full pb-4">
-      <SectionHeader id="contact" />
-
-      <motion.div
-        initial={intro.hidden}
-        whileInView={intro.shown}
-        viewport={{ once: true }}
-        transition={intro.transition}
-        className="flex flex-col gap-6"
-      >
-        <p className="max-w-prose text-sm leading-relaxed text-muted-foreground">
-          {contactData.description}
-        </p>
-
-        <div className="flex flex-col items-start gap-3">
-          <a
-            href={`mailto:${contactData.email}`}
-            className={`max-w-full break-all font-mono text-sm text-foreground underline decoration-muted-foreground underline-offset-4 transition-[text-decoration-color] duration-150 hover:decoration-status-ink ${linkFocus}`}
-          >
-            {contactData.email}
-          </a>
-          {isExternalUrl(contactData.bookingUrl) && (
-            <Button
-              asChild
-              variant="outline"
-              className="h-8 ps-3 pe-2.5 font-mono text-xs"
+    <section id="contact">
+      <SectionHeader title={contactData.heading} />
+      <p className="-mt-2 mb-5 max-w-prose leading-relaxed text-pretty text-muted-foreground">
+        {contactData.description}
+      </p>
+      <div className="flex flex-wrap gap-3">
+        <Button asChild size="lg" className="px-3.5">
+          <a href={`mailto:${contactData.email}`}>Email me</a>
+        </Button>
+        {isExternalUrl(contactData.bookingUrl) && (
+          <Button asChild size="lg" variant="outline" className="px-3.5">
+            <a
+              href={contactData.bookingUrl}
+              target="_blank"
+              rel="noopener noreferrer"
             >
-              <motion.a
-                href={contactData.bookingUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                initial="rest"
-                whileHover="hover"
-                whileFocus="hover"
-              >
-                Book a call
-                <ExternalMark />
-              </motion.a>
-            </Button>
-          )}
-        </div>
-      </motion.div>
+              Book a call
+            </a>
+          </Button>
+        )}
+      </div>
     </section>
   );
 }

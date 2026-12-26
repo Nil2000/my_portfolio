@@ -1,5 +1,6 @@
 import type { SimpleIcon } from "simple-icons";
 import {
+  siBun,
   siCloudflare,
   siCplusplus,
   siCss,
@@ -15,6 +16,7 @@ import {
   siGo,
   siHtml5,
   siJavascript,
+  siMinio,
   siMongodb,
   siNextdotjs,
   siNodedotjs,
@@ -23,6 +25,7 @@ import {
   siReact,
   siRedis,
   siShadcnui,
+  siSpotify,
   siTailwindcss,
   siTurborepo,
   siTypescript,
@@ -30,7 +33,6 @@ import {
 } from "simple-icons";
 
 const brands: Record<string, SimpleIcon> = {
-  TypeScript: siTypescript,
   JavaScript: siJavascript,
   HTML: siHtml5,
   CSS: siCss,
@@ -45,6 +47,9 @@ const brands: Record<string, SimpleIcon> = {
   Express: siExpress,
   Prisma: siPrisma,
   Drizzle: siDrizzle,
+  "Drizzle ORM": siDrizzle,
+  MinIO: siMinio,
+  "Spotify API": siSpotify,
   PostgreSQL: siPostgresql,
   MongoDB: siMongodb,
   Redis: siRedis,
@@ -59,17 +64,18 @@ const brands: Record<string, SimpleIcon> = {
   Cursor: siCursor,
 };
 
+// Used where the official hex is unreadable on one of the two themes.
+const fillOverrides: Record<string, string> = {
+  Prisma: "fill-[#5a67d8] dark:fill-[#7f8cf5]",
+  Drizzle: "fill-[#6f9400] dark:fill-[#c5f74f]",
+  "Drizzle ORM": "fill-[#6f9400] dark:fill-[#c5f74f]",
+};
+
+/** Near-black brands follow the text colour so they show in dark mode. */
 function brandFill(hex: string) {
-  const r = Number.parseInt(hex.slice(0, 2), 16);
-  const g = Number.parseInt(hex.slice(2, 4), 16);
-  const b = Number.parseInt(hex.slice(4, 6), 16);
-  const y = (0.2126 * r + 0.7152 * g + 0.0722 * b) / 255;
-  if (y < 0.25) return "currentColor";
-  if (y > 0.72) {
-    const shade = 0.55;
-    return `rgb(${Math.round(r * shade)} ${Math.round(g * shade)} ${Math.round(b * shade)})`;
-  }
-  return `#${hex}`;
+  const [r, g, b] = [0, 2, 4].map((i) => Number.parseInt(hex.slice(i, i + 2), 16));
+  const luma = (0.2126 * r + 0.7152 * g + 0.0722 * b) / 255;
+  return luma < 0.25 ? "currentColor" : `#${hex}`;
 }
 
 // ponytail: simple-icons has no Zustand mark (the official bear SVG is hundreds of paths). Ears + head read at chip size; swap in a real path if one lands upstream.
@@ -101,10 +107,66 @@ function CicdMark() {
   );
 }
 
+// simple-icons has no mark for the next three, so these are plain symbols, not logos.
+function ShieldMark() {
+  return (
+    <svg viewBox="0 0 24 24" aria-hidden="true" fill="#8b5cf6">
+      <path
+        fillRule="evenodd"
+        d="M12 1.5 3 5v6.5c0 5.2 3.7 9.4 9 11 5.3-1.6 9-5.8 9-11V5l-9-3.5Zm0 6.2a2.4 2.4 0 0 1 1.2 4.5l.6 4.1h-3.6l.6-4.1A2.4 2.4 0 0 1 12 7.7Z"
+      />
+    </svg>
+  );
+}
+
+function SocketMark() {
+  return (
+    <svg viewBox="0 0 24 24" aria-hidden="true" fill="#0d9488">
+      <path d="M16 2.5 22.5 8 16 13.5v-4H2v-3h14v-4ZM8 10.5v4h14v3H8v4L1.5 16 8 10.5Z" />
+    </svg>
+  );
+}
+
+function ShapesMark() {
+  return (
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <path fill="#e07a5f" d="M12 1.5 17.5 11h-11L12 1.5Z" />
+      <circle fill="#6fb596" cx="6.5" cy="17.5" r="4.75" />
+      <path fill="#6a70b8" d="M13.25 13h9v9h-9z" />
+    </svg>
+  );
+}
+
+// The simple-icons path cuts the face out, so a dark shape behind it draws the eyes.
+function BunMark() {
+  return (
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <ellipse cx="12" cy="13" rx="9.5" ry="7" fill="#3b2a20" />
+      <path fill="#eebd8c" d={siBun.path} />
+    </svg>
+  );
+}
+
+function TypeScriptMark() {
+  return (
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <path fill="#fff" d="M2 2h20v20H2z" />
+      <path fill={`#${siTypescript.hex}`} d={siTypescript.path} />
+    </svg>
+  );
+}
+
 export default function SkillIcon({ name }: { name: string }) {
   if (name === "Zustand") return <ZustandMark />;
   if (name === "REST APIs") return <RestMark />;
   if (name === "CI/CD") return <CicdMark />;
+
+  if (name === "NextAuth") return <ShieldMark />;
+  if (name === "WebSockets") return <SocketMark />;
+  if (name === "Manim") return <ShapesMark />;
+
+  if (name === "Bun") return <BunMark />;
+  if (name === "TypeScript") return <TypeScriptMark />;
 
   const brand = brands[name];
   if (brand) {
@@ -114,7 +176,7 @@ export default function SkillIcon({ name }: { name: string }) {
         aria-hidden="true"
         fill={brandFill(brand.hex)}
       >
-        <path d={brand.path} />
+        <path d={brand.path} className={fillOverrides[name]} />
       </svg>
     );
   }

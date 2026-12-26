@@ -3,9 +3,9 @@ import Hero from "@/components/hero";
 import GithubContributions from "@/components/github-contributions";
 import Experience from "@/components/experience";
 import Projects from "@/components/projects";
-import Skills from "@/components/skills";
 import Contact from "@/components/contact";
 import Footer from "@/components/footer";
+import LastPlayed from "@/components/last-played";
 import { getGithubContributions } from "@/lib/github";
 import { getLastPlayed } from "@/lib/spotify";
 
@@ -27,13 +27,13 @@ export default async function Home() {
       <main
         id="main"
         tabIndex={-1}
-        className="mx-auto flex w-full max-w-4xl flex-1 flex-col gap-20 px-4 pt-28 pb-24 outline-none sm:px-6"
+        className="mx-auto flex w-full max-w-2xl flex-1 flex-col gap-20 px-4 pt-28 pb-20 outline-none sm:pt-32"
       >
-        <Hero track={lastPlayed} />
-        <GithubContributions data={contributions} />
-        <Experience />
+        <Hero />
         <Projects />
-        <Skills />
+        <Experience />
+        <GithubContributions data={contributions} />
+        {lastPlayed && <LastPlayed track={lastPlayed} />}
         <Contact />
       </main>
       <Footer />
