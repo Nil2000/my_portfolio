@@ -82,7 +82,7 @@ export default async function Image() {
             fontWeight: 500,
             }}
           >
-            {siteConfig.url}
+            {new URL(siteConfig.url).hostname.replace(/^www\./, "")}
           </div>
         </div>
 

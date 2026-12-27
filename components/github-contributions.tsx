@@ -3,7 +3,7 @@
 import Link from "next/link";
 import GithubIcon from "@/components/ui/github-icon";
 import { motion, useReducedMotion } from "motion/react";
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState, type PointerEvent } from "react";
 import Reveal from "@/components/reveal";
 import SectionHeader from "@/components/section-header";
 import TravelingTooltip from "@/components/traveling-tooltip";
@@ -43,16 +43,17 @@ const monthNames = [
   "Dec",
 ];
 
-function getContributionColor(level: number): string {
-  const colors = [
-    "bg-status/10",
-    "bg-status/30",
-    "bg-status/50",
-    "bg-status/75",
-    "bg-status",
-  ];
-  return colors[level] ?? colors[0];
-}
+const LEVEL_COLORS = [
+  "bg-status/10",
+  "bg-status/30",
+  "bg-status/50",
+  "bg-status/75",
+  "bg-status",
+];
+
+// Cell styles live on the grid, so 365 cells don't each repeat them in the HTML.
+const CELL_STYLES =
+  "[&_i]:block [&_i]:aspect-square [&_i]:w-full [&_i]:rounded-[2px] [&_i[data-level]]:transition-colors [&_i[data-level]:hover]:ring-1 [&_i[data-level]:hover]:ring-status-ink [&_i[data-level='0']]:bg-status/10 [&_i[data-level='1']]:bg-status/30 [&_i[data-level='2']]:bg-status/50 [&_i[data-level='3']]:bg-status/75 [&_i[data-level='4']]:bg-status";
 
 function formatContributionLabel(day: ContributionDay): string {
   // ponytail: date-only strings parse as UTC; pin local midnight to avoid day shift
@@ -141,6 +142,13 @@ export default function GithubContributions({
 }) {
   const reduceMotion = useReducedMotion();
   const scrollerRef = useRef<HTMLDivElement>(null);
+  // One tooltip, anchored over whichever cell the pointer is on.
+  const [hovered, setHovered] = useState<{
+    day: ContributionDay;
+    left: number;
+    top: number;
+    size: number;
+  } | null>(null);
   const hasData = Boolean(data?.contributions?.length);
 
   useEffect(() => {
@@ -177,6 +185,18 @@ export default function GithubContributions({
 
   const { weeks, months } = buildWeeks(data.contributions);
 
+  const showTooltip = (event: PointerEvent<HTMLDivElement>) => {
+    const cell = event.target as HTMLElement;
+    const day = weeks[Number(cell.dataset.week)]?.[Number(cell.dataset.day)];
+    if (event.pointerType === "touch" || !day) return setHovered(null);
+    setHovered({
+      day,
+      left: cell.offsetLeft,
+      top: cell.offsetTop,
+      size: cell.offsetWidth,
+    });
+  };
+
   return (
     <section id="contributions" className="w-full">
       <SectionHeader title="GitHub activity" />
@@ -212,8 +232,10 @@ export default function GithubContributions({
               initial="hidden"
               whileInView="shown"
               viewport={{ once: true }}
-              className="flex w-full gap-0.75"
+              className={`relative flex w-full gap-0.75 ${CELL_STYLES}`}
               aria-hidden="true"
+              onPointerOver={showTooltip}
+              onPointerLeave={() => setHovered(null)}
             >
               {weeks.map((week, weekIndex) => (
                 <motion.div
@@ -235,32 +257,38 @@ export default function GithubContributions({
                   }}
                   className="flex min-w-0 flex-1 flex-col gap-0.75"
                 >
-                  {week.map((day, dayIndex) => {
-                    if (!day) {
-                      return (
-                        <div
-                          key={`empty-${dayIndex}`}
-                          className="aspect-square w-full rounded-[2px] bg-transparent"
-                        />
-                      );
-                    }
-                    return (
-                      <Tooltip key={day.date}>
-                        <TooltipTrigger asChild>
-                          <div
-                            className={`aspect-square w-full cursor-default rounded-[2px] transition-colors hover:ring-1 hover:ring-status-ink ${getContributionColor(
-                              day.level,
-                            )}`}
-                          />
-                        </TooltipTrigger>
-                        <TooltipContent side="top" sideOffset={4}>
-                          {formatContributionLabel(day)}
-                        </TooltipContent>
-                      </Tooltip>
-                    );
-                  })}
+                  {week.map((day, dayIndex) =>
+                    day ? (
+                      <i
+                        key={day.date}
+                        data-week={weekIndex}
+                        data-day={dayIndex}
+                        data-level={day.level}
+                      />
+                    ) : (
+                      <i key={`empty-${dayIndex}`} />
+                    ),
+                  )}
                 </motion.div>
               ))}
+              {hovered && (
+                <Tooltip key={hovered.day.date} open>
+                  <TooltipTrigger asChild>
+                    <span
+                      className="pointer-events-none absolute"
+                      style={{
+                        left: hovered.left,
+                        top: hovered.top,
+                        width: hovered.size,
+                        height: hovered.size,
+                      }}
+                    />
+                  </TooltipTrigger>
+                  <TooltipContent side="top" sideOffset={4}>
+                    {formatContributionLabel(hovered.day)}
+                  </TooltipContent>
+                </Tooltip>
+              )}
             </motion.div>
           </div>
         </div>
@@ -275,7 +303,7 @@ export default function GithubContributions({
                   key={level}
                   tabIndex={0}
                   data-tooltip={LEVEL_LABELS[level]}
-                  className={`t-tt-trigger h-3 w-3 rounded-[2px] ${getContributionColor(level)}`}
+                  className={`t-tt-trigger h-3 w-3 rounded-[2px] ${LEVEL_COLORS[level]}`}
                 />
               ))}
             </TravelingTooltip>

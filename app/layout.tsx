@@ -1,6 +1,6 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Instrument_Sans, JetBrains_Mono } from "next/font/google";
-import { siteConfig } from "@/data/portfolio";
+import { siteConfig, xHandle } from "@/data/portfolio";
 import "./globals.css";
 import "./transitions.css";
 import { cn } from "@/lib/utils";
@@ -31,12 +31,23 @@ export const metadata: Metadata = {
     url: siteConfig.url,
     siteName: siteConfig.name,
     type: "website",
+    locale: "en_US",
   },
   twitter: {
     card: "summary_large_image",
+    site: xHandle,
+    creator: xHandle,
     title: siteConfig.title,
     description: siteConfig.description,
   },
+};
+
+export const viewport: Viewport = {
+  // Matches --background in globals.css.
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#ffffff" },
+    { media: "(prefers-color-scheme: dark)", color: "#101012" },
+  ],
 };
 
 export default function RootLayout({
