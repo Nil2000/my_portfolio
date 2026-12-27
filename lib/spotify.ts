@@ -1,3 +1,5 @@
+import { unstable_cache } from "next/cache";
+
 export interface LastPlayed {
   title: string;
   artist: string;
@@ -65,7 +67,7 @@ async function getAccessToken(auth: NonNullable<ReturnType<typeof credentials>>)
   return token.access_token ?? null;
 }
 
-export async function getLastPlayed(): Promise<LastPlayed | null> {
+async function fetchLastPlayed(): Promise<LastPlayed | null> {
   const auth = credentials();
   if (!auth) return null;
 
@@ -77,7 +79,7 @@ export async function getLastPlayed(): Promise<LastPlayed | null> {
       "https://api.spotify.com/v1/me/player/recently-played?limit=1",
       {
         headers: { Authorization: `Bearer ${accessToken}` },
-        next: { revalidate: 60 },
+        cache: "no-store",
       },
     );
     if (!response.ok) return null;
@@ -86,3 +88,9 @@ export async function getLastPlayed(): Promise<LastPlayed | null> {
     return null;
   }
 }
+
+// The token request is an uncached POST, which would otherwise make the whole
+// page render on every request. Caching the result keeps the page static.
+export const getLastPlayed = unstable_cache(fetchLastPlayed, ["last-played"], {
+  revalidate: 60,
+});

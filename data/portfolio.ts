@@ -53,6 +53,8 @@ export interface ContactData {
   bookingUrl: string;
 }
 
+export const xHandle = "@I_AM_Nilabhra";
+
 export function isExternalUrl(url: string) {
   return url.startsWith("http://") || url.startsWith("https://");
 }
@@ -76,7 +78,7 @@ export const siteConfig: SiteConfig = {
   title: "Nilabhra Adhikari — Full-Stack Engineer",
   description:
     "Full-stack engineer. I ship the queue, the worker, and the UI on top of them.",
-  url: "https://nilabhra.info",
+  url: "https://www.nilabhra.info",
   profileImage: "/my-pfp.jpg",
 };
 
