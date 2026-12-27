@@ -5,6 +5,9 @@
 @custom-variant dark (&:is(.dark *));
 
 @theme inline {
+  /* every Tailwind transition-* utility shares these unless it opts out */
+  --default-transition-duration: var(--duration-quick);
+  --default-transition-timing-function: var(--ease-smooth-out);
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-status: var(--status);

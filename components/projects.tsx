@@ -1,4 +1,5 @@
 import Image from "next/image";
+import Reveal from "@/components/reveal";
 import SectionHeader from "@/components/section-header";
 import SkillIcon from "@/components/skill-icon";
 import TextLink from "@/components/text-link";
@@ -67,9 +68,7 @@ function TechStack({ project }: { project: Project }) {
 
 function ProjectCard({ project }: { project: Project }) {
   return (
-    <article
-      className={cn("flex flex-col gap-4", project.featured && "sm:col-span-2")}
-    >
+    <article className="flex h-full flex-col gap-4">
       <Preview project={project} />
       <div className="flex flex-1 flex-col gap-1.5">
         <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
@@ -107,8 +106,15 @@ export default function Projects() {
     <section id="projects">
       <SectionHeader title="Projects" />
       <div className="grid gap-x-6 gap-y-10 sm:grid-cols-2">
-        {projects.map((project) => (
-          <ProjectCard key={project.id} project={project} />
+        {projects.map((project, index) => (
+          <Reveal
+            key={project.id}
+            // The featured card leads; the pairs below it enter left, then right.
+            step={project.featured ? 0 : (index - 1) % 2}
+            className={cn(project.featured && "sm:col-span-2")}
+          >
+            <ProjectCard project={project} />
+          </Reveal>
         ))}
       </div>
     </section>

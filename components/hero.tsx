@@ -1,5 +1,6 @@
 import { Fragment, type ReactNode } from "react";
 import Image from "next/image";
+import Reveal from "@/components/reveal";
 import TextLink from "@/components/text-link";
 import {
   contactData,
@@ -17,7 +18,7 @@ function Strong({ children }: { children: ReactNode }) {
 export default function Hero() {
   return (
     <section id="intro" className="flex flex-col gap-6">
-      <div className="flex items-center gap-4">
+      <Reveal className="flex items-center gap-4">
         <Image
           src={siteConfig.profileImage}
           alt=""
@@ -43,57 +44,65 @@ export default function Hero() {
             )}
           </div>
         </div>
-      </div>
+      </Reveal>
 
       <div className="flex flex-col gap-4 text-[1.0625rem] leading-relaxed text-pretty text-muted-foreground">
-        <p>
-          I&apos;m a <Strong>full-stack engineer</Strong> who ships the queue,
-          the worker, and the UI on top of them. Mostly{" "}
-          <Strong>TypeScript</Strong>: React and Next.js up front, Node.js and
-          Bun behind.
-        </p>
-        <p>
-          Most of what I build has slow work behind it, like background jobs,
-          media processing, and live updates over WebSockets. I lean on{" "}
-          <Strong>PostgreSQL</Strong>, <Strong>Redis</Strong>, and{" "}
-          <Strong>Docker</Strong> to keep it moving.
-        </p>
-        <p>
-          Reach me via{" "}
-          <TextLink href={`mailto:${contactData.email}`} icon="Mail">
-            email
-          </TextLink>
-          {isExternalUrl(contactData.bookingUrl) && (
-            <>
-              {" "}
-              or{" "}
-              <TextLink href={contactData.bookingUrl} icon="Calendar">
-                book a call
-              </TextLink>
-            </>
-          )}
-          .
-        </p>
-        <p>
-          Find me on{" "}
-          {socialLinks.map((link, index) => (
-            <Fragment key={link.platform}>
-              {index > 0 && ", "}
-              <TextLink href={link.url} icon={link.icon}>
-                {link.platform}
-              </TextLink>
-            </Fragment>
-          ))}
-          {isExternalUrl(resumeUrl) && (
-            <>
-              , or read my{" "}
-              <TextLink href={resumeUrl} icon="File">
-                résumé
-              </TextLink>
-            </>
-          )}
-          .
-        </p>
+        <Reveal step={1}>
+          <p>
+            I&apos;m a <Strong>full-stack engineer</Strong> who ships the queue,
+            the worker, and the UI on top of them. Mostly{" "}
+            <Strong>TypeScript</Strong>: React and Next.js up front, Node.js and
+            Bun behind.
+          </p>
+        </Reveal>
+        <Reveal step={2}>
+          <p>
+            Most of what I build has slow work behind it, like background jobs,
+            media processing, and live updates over WebSockets. I lean on{" "}
+            <Strong>PostgreSQL</Strong>, <Strong>Redis</Strong>, and{" "}
+            <Strong>Docker</Strong> to keep it moving.
+          </p>
+        </Reveal>
+        <Reveal step={3}>
+          <p>
+            Reach me via{" "}
+            <TextLink href={`mailto:${contactData.email}`} icon="Mail">
+              email
+            </TextLink>
+            {isExternalUrl(contactData.bookingUrl) && (
+              <>
+                {" "}
+                or{" "}
+                <TextLink href={contactData.bookingUrl} icon="Calendar">
+                  book a call
+                </TextLink>
+              </>
+            )}
+            .
+          </p>
+        </Reveal>
+        <Reveal step={4}>
+          <p>
+            Find me on{" "}
+            {socialLinks.map((link, index) => (
+              <Fragment key={link.platform}>
+                {index > 0 && ", "}
+                <TextLink href={link.url} icon={link.icon}>
+                  {link.platform}
+                </TextLink>
+              </Fragment>
+            ))}
+            {isExternalUrl(resumeUrl) && (
+              <>
+                , or read my{" "}
+                <TextLink href={resumeUrl} icon="File">
+                  résumé
+                </TextLink>
+              </>
+            )}
+            .
+          </p>
+        </Reveal>
       </div>
     </section>
   );

@@ -19,7 +19,7 @@ export default function TextLink({
         rel: "noopener noreferrer",
       })}
       className={cn(
-        "font-medium text-foreground underline decoration-border decoration-1 underline-offset-4 transition-colors duration-150 hover:text-status-ink hover:decoration-status-ink",
+        "font-medium text-foreground underline decoration-border decoration-1 underline-offset-4 transition-colors hover:text-status-ink hover:decoration-status-ink",
         linkFocus,
         icon && "whitespace-nowrap",
         className,

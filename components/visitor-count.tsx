@@ -1,8 +1,9 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { useReducedMotion } from "motion/react";
+import { motion, useReducedMotion } from "motion/react";
 import { NumberTicker } from "@/components/ui/number-ticker";
+import { DURATION, EASE_SMOOTH_OUT } from "@/lib/motion";
 
 let visit: Promise<{ count: number | null }> | null = null;
 
@@ -45,27 +46,33 @@ export default function VisitorCount() {
   return (
     <p className="text-xs text-muted-foreground">
       {count !== null && (
-        <span className="sr-only">{count.toLocaleString("en-US")} visitors</span>
+        <span className="sr-only">
+          {count.toLocaleString("en-US")} visitors
+        </span>
       )}
       <span aria-hidden="true" className="inline-flex items-center gap-2">
         {count === null ? (
-          <span className="inline-block h-4 w-16 animate-pulse rounded-sm bg-muted" />
-        ) : reduceMotion ? (
-          <>
-            <span className="tabular-nums text-foreground">
-              {count.toLocaleString("en-US")}
-            </span>
-            <span>visitors</span>
-          </>
+          <span className="inline-block h-4 w-16 motion-safe:animate-pulse rounded-sm bg-muted" />
         ) : (
-          <>
-            <NumberTicker
-              value={count}
-              startValue={Math.max(0, count - 24)}
-              className="text-xs text-foreground tabular-nums tracking-normal dark:text-foreground"
-            />
+          <motion.span
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ duration: DURATION.fast, ease: EASE_SMOOTH_OUT }}
+            className="inline-flex items-center gap-2"
+          >
+            {reduceMotion ? (
+              <span className="tabular-nums text-foreground">
+                {count.toLocaleString("en-US")}
+              </span>
+            ) : (
+              <NumberTicker
+                value={count}
+                startValue={Math.max(0, count - 24)}
+                className="text-xs text-foreground tabular-nums tracking-normal dark:text-foreground"
+              />
+            )}
             <span>visitors</span>
-          </>
+          </motion.span>
         )}
       </span>
     </p>
