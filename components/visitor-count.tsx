@@ -43,26 +43,17 @@ export default function VisitorCount() {
   if (settled && count === null) return null;
 
   return (
-    <p
-      className="inline-flex items-center gap-2 text-xs text-muted-foreground"
-      aria-live="polite"
-      aria-atomic="true"
-      aria-label={
-        count === null ? undefined : `${count.toLocaleString()} unique visitors`
-      }
-    >
+    <p className="text-xs text-muted-foreground">
+      {count !== null && (
+        <span className="sr-only">{count.toLocaleString("en-US")} visitors</span>
+      )}
       <span aria-hidden="true" className="inline-flex items-center gap-2">
-        <span
-          className={`size-1.5 shrink-0 rounded-full ${
-            count === null ? "bg-border" : "bg-status"
-          }`}
-        />
         {count === null ? (
           <span className="inline-block h-4 w-16 animate-pulse rounded-sm bg-muted" />
         ) : reduceMotion ? (
           <>
             <span className="tabular-nums text-foreground">
-              {count.toLocaleString()}
+              {count.toLocaleString("en-US")}
             </span>
             <span>visitors</span>
           </>
