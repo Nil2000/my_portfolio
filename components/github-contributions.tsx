@@ -4,6 +4,7 @@ import Link from "next/link";
 import GithubIcon from "@/components/ui/github-icon";
 import { motion, useReducedMotion } from "motion/react";
 import { useEffect, useRef } from "react";
+import Reveal from "@/components/reveal";
 import SectionHeader from "@/components/section-header";
 import TravelingTooltip from "@/components/traveling-tooltip";
 import {
@@ -12,7 +13,11 @@ import {
   TooltipTrigger,
 } from "@/components/ui/tooltip";
 import type { ContributionDay, ContributionsData } from "@/lib/github";
-import { enter } from "@/lib/motion";
+import {
+  iconHoverAllowed,
+  type AnimatedIconHandle,
+} from "@/components/ui/types";
+import { DURATION, EASE_SMOOTH_OUT, STAGGER } from "@/lib/motion";
 import { linkFocus } from "@/lib/utils";
 
 const LEVEL_LABELS = [
@@ -106,6 +111,29 @@ function buildWeeks(contributions: ContributionDay[]) {
   return { weeks, months };
 }
 
+function ProfileLink() {
+  const iconRef = useRef<AnimatedIconHandle>(null);
+  const reduceMotion = useReducedMotion();
+
+  return (
+    <Link
+      href="https://github.com/nil2000"
+      target="_blank"
+      rel="noopener noreferrer"
+      // The whole link plays the icon, not just the 16px glyph.
+      onPointerEnter={() => {
+        if (!reduceMotion && iconHoverAllowed())
+          iconRef.current?.startAnimation();
+      }}
+      onPointerLeave={() => iconRef.current?.stopAnimation()}
+      className={`inline-flex items-center gap-2 text-xs text-muted-foreground transition-colors hover:text-foreground ${linkFocus}`}
+    >
+      <GithubIcon ref={iconRef} size={16} className="pointer-events-none" />
+      github.com/nil2000
+    </Link>
+  );
+}
+
 export default function GithubContributions({
   data,
 }: {
@@ -114,8 +142,6 @@ export default function GithubContributions({
   const reduceMotion = useReducedMotion();
   const scrollerRef = useRef<HTMLDivElement>(null);
   const hasData = Boolean(data?.contributions?.length);
-  const countEnter = enter(reduceMotion);
-  const gridEnter = enter(reduceMotion, 0.1);
 
   useEffect(() => {
     const el = scrollerRef.current;
@@ -144,15 +170,7 @@ export default function GithubContributions({
     return (
       <section id="contributions" className="w-full">
         <SectionHeader title="GitHub activity" />
-        <Link
-          href="https://github.com/nil2000"
-          target="_blank"
-          rel="noopener noreferrer"
-          className={`inline-flex items-center gap-2 text-xs text-muted-foreground transition-colors hover:text-foreground ${linkFocus}`}
-        >
-          <GithubIcon size={16} />
-          github.com/nil2000
-        </Link>
+        <ProfileLink />
       </section>
     );
   }
@@ -163,25 +181,14 @@ export default function GithubContributions({
     <section id="contributions" className="w-full">
       <SectionHeader title="GitHub activity" />
 
-      <motion.div
-        initial={countEnter.hidden}
-        whileInView={countEnter.shown}
-        viewport={{ once: true }}
-        transition={countEnter.transition}
-        className="mb-5 -mt-2"
-      >
+      <Reveal step={1} className="mb-5 -mt-2">
         <p className="text-sm text-muted-foreground tabular-nums">
-          {data.total.lastYear.toLocaleString("en-US")} contributions in the last year
+          {data.total.lastYear.toLocaleString("en-US")} contributions in the
+          last year
         </p>
-      </motion.div>
+      </Reveal>
 
-      <motion.div
-        initial={gridEnter.hidden}
-        whileInView={gridEnter.shown}
-        viewport={{ once: true }}
-        transition={gridEnter.transition}
-        className="w-full"
-      >
+      <Reveal step={2} className="w-full">
         <div
           ref={scrollerRef}
           className="max-sm:overflow-x-auto max-sm:overscroll-x-contain sm:overflow-x-clip"
@@ -192,17 +199,40 @@ export default function GithubContributions({
                 <span
                   key={`${month.label}-${month.index}`}
                   className="absolute top-0 text-[11px] text-muted-foreground"
-                  style={{ insetInlineStart: `${(month.index / weeks.length) * 100}%` }}
+                  style={{
+                    insetInlineStart: `${(month.index / weeks.length) * 100}%`,
+                  }}
                 >
                   {month.label}
                 </span>
               ))}
             </div>
             {/* aria-hidden: decorative heatmap; accessible summary is the count above and the GitHub link below */}
-            <div className="flex w-full gap-0.75" aria-hidden="true">
+            <motion.div
+              initial="hidden"
+              whileInView="shown"
+              viewport={{ once: true }}
+              className="flex w-full gap-0.75"
+              aria-hidden="true"
+            >
               {weeks.map((week, weekIndex) => (
-                <div
+                <motion.div
                   key={weekIndex}
+                  data-reveal
+                  variants={{
+                    hidden: { opacity: 0 },
+                    shown: {
+                      opacity: 1,
+                      transition: {
+                        duration: DURATION.reveal,
+                        ease: EASE_SMOOTH_OUT,
+                        // The year fills in left to right, after its container.
+                        delay: reduceMotion
+                          ? 0
+                          : 2 * STAGGER + weekIndex * 0.01,
+                      },
+                    },
+                  }}
                   className="flex min-w-0 flex-1 flex-col gap-0.75"
                 >
                   {week.map((day, dayIndex) => {
@@ -229,22 +259,14 @@ export default function GithubContributions({
                       </Tooltip>
                     );
                   })}
-                </div>
+                </motion.div>
               ))}
-            </div>
+            </motion.div>
           </div>
         </div>
 
         <div className="mt-4 flex flex-wrap items-center justify-between gap-x-4 gap-y-2 text-xs text-muted-foreground">
-          <Link
-            href="https://github.com/nil2000"
-            target="_blank"
-            rel="noopener noreferrer"
-            className={`flex items-center gap-2 rounded-sm transition-colors hover:text-foreground ${linkFocus}`}
-          >
-            <GithubIcon size={16} />
-            github.com/nil2000
-          </Link>
+          <ProfileLink />
           <div className="flex items-center gap-2" aria-hidden="true">
             <span>less</span>
             <TravelingTooltip id="contrib-legend-tip" className="gap-1">
@@ -260,7 +282,7 @@ export default function GithubContributions({
             <span>more</span>
           </div>
         </div>
-      </motion.div>
+      </Reveal>
     </section>
   );
 }
